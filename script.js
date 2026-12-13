@@ -31,20 +31,30 @@ document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{c
 
 
 
-/* Seasonal Christmas treatment: keep the normal site available by removing this block and christmas.css. */
+
+/* Subtle, accessible interaction details */
 (function(){
- const seasonalStyle=document.createElement('link');
- seasonalStyle.rel='stylesheet';seasonalStyle.href='christmas.css?v=2026';
- document.head.appendChild(seasonalStyle);
- const ribbon=document.createElement('div');ribbon.className='holiday-ribbon';
- ribbon.innerHTML='<span class="holiday-star" aria-hidden="true">✦</span><span>Happy Holidays from Jamil Tolentino · Wishing you a creative season!</span><span class="holiday-star" aria-hidden="true">✦</span>';
- const header=document.querySelector('.site-header');
- if(header)header.before(ribbon);else document.body.prepend(ribbon);
- const hero=document.querySelector('.welcome-copy');
- if(hero){const note=document.createElement('div');note.className='holiday-card';note.innerHTML='<span class="holly" aria-hidden="true">✦</span> Christmas Edition 2026 <span aria-hidden="true">✦</span>';hero.prepend(note)}
- if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const snow=document.createElement('div');snow.className='holiday-snow';snow.setAttribute('aria-hidden','true');
-  for(let i=0;i<18;i++){const flake=document.createElement('span');flake.className='holiday-flake';flake.textContent='❄';flake.style.left=(i*37%101)+'%';flake.style.fontSize=(10+i%4*3)+'px';flake.style.animationDuration=(14+i%6*3)+'s';flake.style.animationDelay=(-i*2.3)+'s';snow.appendChild(flake)}
-  document.body.appendChild(snow);
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const progress=document.createElement('div');
+ progress.className='reading-progress';
+ progress.setAttribute('aria-hidden','true');
+ document.body.prepend(progress);
+ let ticking=false;
+ function updateProgress(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  progress.style.transform='scaleX('+ (max>0?Math.min(1,window.scrollY/max):0) +')';
+  ticking=false;
+ }
+ window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(updateProgress)}},{passive:true});
+ window.addEventListener('resize',updateProgress);
+ updateProgress();
+ if(!reduced){
+  document.querySelectorAll('.tile,.service-preview-grid>a,.process-cards article').forEach(card=>{
+   card.addEventListener('pointermove',event=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--pointer-x',(event.clientX-r.left)+'px');
+    card.style.setProperty('--pointer-y',(event.clientY-r.top)+'px');
+   });
+  });
  }
 })();
