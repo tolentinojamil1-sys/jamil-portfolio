@@ -216,3 +216,67 @@ body{background-image:radial-gradient(ellipse at 12% 8%,var(--warm-glow),transpa
 @keyframes label-float{0%,100%{translate:0 0;rotate:5deg}50%{translate:0 -7px;rotate:3deg}}
 @media(max-width:760px){.portrait-hud{animation:soft-rise .8s .2s both}.welcome-copy .hud-tag,.welcome-copy>.eyebrow,.welcome h1,.welcome .intro,.hero-personal,.welcome-actions{animation:none}.reveal{transform:translateY(18px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.welcome-copy .hud-tag,.welcome-copy>.eyebrow,.welcome h1,.welcome .intro,.hero-personal,.welcome-actions,.portrait-hud,.studio-corner-label{animation:none!important;transition:none!important;opacity:1;transform:none}.portrait-hud:before,.home-closing .callout:after{display:none}}
+
+
+/* BOLD CREATIVE STUDIO ART DIRECTION — visible redesign */
+:root{
+ --bg:#0b0e14;--paper:#141a24;--panel:#141a24;--ink:#f4f0e8;
+ --muted:#a9afbb;--accent:#d9ad72;--line:#303846;--signal:#d9ad72;
+ --gold:#d9ad72;--glow:rgba(217,173,114,.16);--warm-glow:rgba(217,173,114,.12)
+}
+:root[data-theme="dark"]{--bg:#0b0e14;--paper:#141a24;--panel:#141a24;--ink:#f4f0e8;--muted:#a9afbb;--accent:#e5bd86;--line:#303846;--signal:#e5bd86;--gold:#e5bd86;--glow:rgba(217,173,114,.16)}
+body{background:var(--bg)!important;color:var(--ink)!important}
+.site-header{background:rgba(11,14,20,.86)!important;border-color:#29313d!important}
+.site-header .hud-nav a{color:#b9bec8!important}
+.site-header .hud-nav a:hover,.site-header .hud-nav a[aria-current=page]{background:#1b2230!important;color:#fff!important}
+.site-header .hud-nav .nav-contact{background:var(--accent)!important;color:#11151b!important;border-color:var(--accent)!important}
+.site-header .brand-wordmark strong{color:#f4f0e8!important}
+.site-header .brand-wordmark small{color:#a9afbb!important}
+.site-header .theme-toggle{background:#171e29!important;color:#f4f0e8!important;border-color:#303846!important}
+.welcome{min-height:calc(90vh - 85px);margin-top:25px;position:relative;isolation:isolate}
+.welcome:before{content:"";position:absolute;z-index:-1;width:58vw;height:58vw;max-width:780px;max-height:780px;right:-14vw;top:-8vw;border-radius:50%;background:radial-gradient(circle,rgba(217,173,114,.13),rgba(217,173,114,.035) 42%,transparent 70%);animation:ambient-pulse 8s ease-in-out infinite}
+.welcome h1{font-size:clamp(68px,8.6vw,132px)!important;line-height:.91!important;letter-spacing:-.085em!important;color:#f8f5ef!important}
+.welcome h1 span{color:#d9ad72!important}
+.welcome .intro{font-size:clamp(19px,1.7vw,23px)!important;color:#e3dfd7!important;max-width:630px}
+.hero-personal{font-size:16px!important;color:#aeb5c1!important;max-width:570px}
+.hud-tag{border:1px solid #42404a;border-radius:99px;padding:10px 15px;background:rgba(217,173,114,.055);color:#e3c69f!important}
+.hud-tag:before{background:#d9ad72!important;box-shadow:0 0 14px #d9ad72}
+.eyebrow{color:#d9ad72!important}
+.pill.primary,.primary{background:#d9ad72!important;border-color:#d9ad72!important;color:#141414!important}
+.pill.secondary,.secondary{background:#171e29!important;border-color:#394252!important;color:#f4f0e8!important}
+.portrait-hud{background:#171e29!important;border:1px solid #3a414d!important;padding:13px!important;box-shadow:0 35px 100px rgba(0,0,0,.42),0 0 70px rgba(217,173,114,.09)!important;transform:rotate(1.2deg)!important;transition:transform .5s ease,box-shadow .5s ease!important}
+.portrait-hud:hover{transform:rotate(0) translateY(-8px)!important;box-shadow:0 45px 110px rgba(0,0,0,.5),0 0 90px rgba(217,173,114,.17)!important}
+.portrait-hud .welcome-portrait{border-radius:17px!important;aspect-ratio:4/4.9!important}
+.portrait-signature strong{color:#f4f0e8!important}
+.portrait-signature span{color:#a9afbb!important}
+.studio-corner-label{background:#d9ad72!important;color:#171717!important}
+.studio-capabilities{border-color:#303846!important;color:#c4c8cf!important}
+.studio-capabilities b{color:#d9ad72!important}
+.home-proof,.home-services,.home-process,.home-faq{border-color:#303846!important}
+.proof-heading h2,.home-services h2,.home-process h2,.home-faq h2{color:#f4f0e8!important}
+.proof-heading h2 em,.home-services h2 em,.home-process h2 em{color:#d9ad72!important}
+.section-intro,.home-services>div:first-child>p:last-child,.home-faq>div:first-child>p:last-child{color:#aeb5c1!important}
+.home-proof .tile,.service-preview-grid>a,.process-cards article{background:#141a24!important;border-color:#303846!important;color:#f4f0e8!important}
+.home-proof .tile:hover,.service-preview-grid>a:hover,.process-cards article:hover{border-color:#d9ad72!important;box-shadow:0 24px 65px rgba(0,0,0,.32),0 0 32px rgba(217,173,114,.07)!important}
+.home-proof .tile-label h2,.service-preview-grid h3,.process-cards h3{color:#f4f0e8!important}
+.home-proof .tile-label p,.service-preview-grid p,.process-cards p{color:#aeb5c1!important}
+.project-tags span{background:#1b2230!important;border-color:#394252!important;color:#d9dce2!important}
+.text-link,.back-link{background:#171e29!important;border-color:#394252!important;color:#f4f0e8!important}
+.faq-list details{border-color:#303846!important}
+.faq-list summary{color:#f4f0e8!important}
+.faq-list details p{color:#aeb5c1!important}
+.home-closing .callout{background:linear-gradient(125deg,#252b37,#151a23 65%,#30251d)!important;border:1px solid #4a4035!important;box-shadow:0 35px 90px rgba(0,0,0,.25)}
+.home-closing .callout h2,.home-closing .callout h2 em{color:#f4f0e8!important}
+.home-closing .callout h2 em{color:#e2b77e!important}
+.home-closing .callout .primary{background:#e2b77e!important;color:#151515!important}
+.home-footer{color:#aeb5c1!important}
+.studio-socials a{color:#d7c5aa!important}
+.reading-progress{background:#d9ad72!important;box-shadow:0 0 16px rgba(217,173,114,.6)!important}
+@keyframes ambient-pulse{0%,100%{transform:scale(.94);opacity:.65}50%{transform:scale(1.08);opacity:1}}
+@media(max-width:760px){
+ .welcome{min-height:auto;margin-top:28px}
+ .welcome h1{font-size:clamp(58px,15vw,88px)!important}
+ .welcome:before{width:110vw;height:110vw;right:-35vw;top:15vw}
+ .portrait-hud{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){.welcome:before{animation:none!important}}
